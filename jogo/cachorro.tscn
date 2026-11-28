@@ -1,0 +1,231 @@
+[gd_scene format=3 uid="uid://bu2ldyi8ldvs1"]
+
+[ext_resource type="Script" path="res://cachorro.gd" id="1_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/idle/frente/idle_frente_0.png" id="2_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/idle/frente/idle_frente_1.png" id="3_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/idle/frente/idle_frente_2.png" id="4_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/idle/frente/idle_frente_3.png" id="5_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/idle/costas/idle_costas_0.png" id="6_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/idle/costas/idle_costas_1.png" id="7_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/idle/costas/idle_costas_2.png" id="8_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/idle/costas/idle_costas_3.png" id="9_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/idle/esquerda/idle_esquerda_0.png" id="10_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/idle/esquerda/idle_esquerda_1.png" id="11_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/idle/esquerda/idle_esquerda_2.png" id="12_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/idle/esquerda/idle_esquerda_3.png" id="13_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/idle/direita/idle_direita_0.png" id="14_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/idle/direita/idle_direita_1.png" id="15_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/idle/direita/idle_direita_2.png" id="16_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/idle/direita/idle_direita_3.png" id="17_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/correr/frente/correr_frente_0.png" id="18_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/correr/frente/correr_frente_2.png" id="19_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/correr/frente/correr_frente_4.png" id="20_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/correr/frente/correr_frente_5.png" id="21_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/correr/costas/correr_costas_0.png" id="22_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/correr/costas/correr_costas_2.png" id="23_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/correr/costas/correr_costas_4.png" id="24_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/correr/costas/correr_costas_5.png" id="25_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/correr/esquerda/correr_esquerda_0.png" id="26_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/correr/esquerda/correr_esquerda_2.png" id="27_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/correr/esquerda/correr_esquerda_4.png" id="28_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/correr/esquerda/correr_esquerda_5.png" id="29_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/correr/direita/correr_direita_0.png" id="30_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/correr/direita/correr_direita_2.png" id="31_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/correr/direita/correr_direita_4.png" id="32_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/correr/direita/correr_direita_5.png" id="33_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/correr/frente/correr_frente_1.png" id="34_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/correr/frente/correr_frente_3.png" id="35_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/correr/costas/correr_costas_1.png" id="36_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/correr/costas/correr_costas_3.png" id="37_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/correr/esquerda/correr_esquerda_1.png" id="38_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/correr/esquerda/correr_esquerda_3.png" id="39_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/correr/direita/correr_direita_1.png" id="40_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/correr/direita/correr_direita_3.png" id="41_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/latir/frente/latir_frente_0.png" id="42_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/latir/frente/latir_frente_1.png" id="43_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/latir/frente/latir_frente_2.png" id="44_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/latir/frente/latir_frente_3.png" id="45_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/latir/costas/latir_costas_0.png" id="46_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/latir/costas/latir_costas_1.png" id="47_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/latir/costas/latir_costas_2.png" id="48_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/latir/costas/latir_costas_3.png" id="49_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/latir/esquerda/latir_esquerda_0.png" id="50_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/latir/esquerda/latir_esquerda_1.png" id="51_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/latir/esquerda/latir_esquerda_2.png" id="52_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/latir/esquerda/latir_esquerda_3.png" id="53_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/latir/direita/latir_direita_0.png" id="54_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/latir/direita/latir_direita_1.png" id="55_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/latir/direita/latir_direita_2.png" id="56_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/latir/direita/latir_direita_3.png" id="57_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/farejar/frente/farejar_frente_0.png" id="58_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/farejar/frente/farejar_frente_1.png" id="59_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/farejar/frente/farejar_frente_2.png" id="60_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/farejar/frente/farejar_frente_3.png" id="61_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/farejar/costas/farejar_costas_0.png" id="62_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/farejar/costas/farejar_costas_1.png" id="63_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/farejar/costas/farejar_costas_2.png" id="64_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/farejar/costas/farejar_costas_3.png" id="65_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/farejar/esquerda/farejar_esquerda_0.png" id="66_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/farejar/esquerda/farejar_esquerda_1.png" id="67_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/farejar/esquerda/farejar_esquerda_2.png" id="68_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/farejar/esquerda/farejar_esquerda_3.png" id="69_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/farejar/direita/farejar_direita_0.png" id="70_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/farejar/direita/farejar_direita_1.png" id="71_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/farejar/direita/farejar_direita_2.png" id="72_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/farejar/direita/farejar_direita_3.png" id="73_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/pular/frente/pular_frente_0.png" id="74_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/pular/frente/pular_frente_1.png" id="75_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/pular/frente/pular_frente_2.png" id="76_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/pular/frente/pular_frente_3.png" id="77_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/pular/costas/pular_costas_0.png" id="78_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/pular/costas/pular_costas_1.png" id="79_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/pular/costas/pular_costas_2.png" id="80_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/pular/costas/pular_costas_3.png" id="81_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/pular/esquerda/pular_esquerda_0.png" id="82_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/pular/esquerda/pular_esquerda_1.png" id="83_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/pular/esquerda/pular_esquerda_2.png" id="84_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/pular/esquerda/pular_esquerda_3.png" id="85_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/pular/direita/pular_direita_0.png" id="86_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/pular/direita/pular_direita_1.png" id="87_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/pular/direita/pular_direita_2.png" id="88_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprite_pack_cachorro/pular/direita/pular_direita_3.png" id="89_dog"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1p3kp"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("2_dog")}, {"duration": 1.0, "texture": ExtResource("3_dog")}, {"duration": 1.0, "texture": ExtResource("4_dog")}, {"duration": 1.0, "texture": ExtResource("5_dog")}],
+"loop": 1,
+"name": &"idle_frente",
+"speed": 4.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("6_dog")}, {"duration": 1.0, "texture": ExtResource("7_dog")}, {"duration": 1.0, "texture": ExtResource("8_dog")}, {"duration": 1.0, "texture": ExtResource("9_dog")}],
+"loop": 1,
+"name": &"idle_costas",
+"speed": 4.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("10_dog")}, {"duration": 1.0, "texture": ExtResource("11_dog")}, {"duration": 1.0, "texture": ExtResource("12_dog")}, {"duration": 1.0, "texture": ExtResource("13_dog")}],
+"loop": 1,
+"name": &"idle_esquerda",
+"speed": 4.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("14_dog")}, {"duration": 1.0, "texture": ExtResource("15_dog")}, {"duration": 1.0, "texture": ExtResource("16_dog")}, {"duration": 1.0, "texture": ExtResource("17_dog")}],
+"loop": 1,
+"name": &"idle_direita",
+"speed": 4.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("18_dog")}, {"duration": 1.0, "texture": ExtResource("19_dog")}, {"duration": 1.0, "texture": ExtResource("20_dog")}, {"duration": 1.0, "texture": ExtResource("21_dog")}],
+"loop": 1,
+"name": &"andar_frente",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("22_dog")}, {"duration": 1.0, "texture": ExtResource("23_dog")}, {"duration": 1.0, "texture": ExtResource("24_dog")}, {"duration": 1.0, "texture": ExtResource("25_dog")}],
+"loop": 1,
+"name": &"andar_costas",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("26_dog")}, {"duration": 1.0, "texture": ExtResource("27_dog")}, {"duration": 1.0, "texture": ExtResource("28_dog")}, {"duration": 1.0, "texture": ExtResource("29_dog")}],
+"loop": 1,
+"name": &"andar_esquerda",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("30_dog")}, {"duration": 1.0, "texture": ExtResource("31_dog")}, {"duration": 1.0, "texture": ExtResource("32_dog")}, {"duration": 1.0, "texture": ExtResource("33_dog")}],
+"loop": 1,
+"name": &"andar_direita",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("18_dog")}, {"duration": 1.0, "texture": ExtResource("34_dog")}, {"duration": 1.0, "texture": ExtResource("19_dog")}, {"duration": 1.0, "texture": ExtResource("35_dog")}, {"duration": 1.0, "texture": ExtResource("20_dog")}, {"duration": 1.0, "texture": ExtResource("21_dog")}],
+"loop": 1,
+"name": &"correr_frente",
+"speed": 12.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("22_dog")}, {"duration": 1.0, "texture": ExtResource("36_dog")}, {"duration": 1.0, "texture": ExtResource("23_dog")}, {"duration": 1.0, "texture": ExtResource("37_dog")}, {"duration": 1.0, "texture": ExtResource("24_dog")}, {"duration": 1.0, "texture": ExtResource("25_dog")}],
+"loop": 1,
+"name": &"correr_costas",
+"speed": 12.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("26_dog")}, {"duration": 1.0, "texture": ExtResource("38_dog")}, {"duration": 1.0, "texture": ExtResource("27_dog")}, {"duration": 1.0, "texture": ExtResource("39_dog")}, {"duration": 1.0, "texture": ExtResource("28_dog")}, {"duration": 1.0, "texture": ExtResource("29_dog")}],
+"loop": 1,
+"name": &"correr_esquerda",
+"speed": 12.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("30_dog")}, {"duration": 1.0, "texture": ExtResource("40_dog")}, {"duration": 1.0, "texture": ExtResource("31_dog")}, {"duration": 1.0, "texture": ExtResource("41_dog")}, {"duration": 1.0, "texture": ExtResource("32_dog")}, {"duration": 1.0, "texture": ExtResource("33_dog")}],
+"loop": 1,
+"name": &"correr_direita",
+"speed": 12.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("42_dog")}, {"duration": 1.0, "texture": ExtResource("43_dog")}, {"duration": 1.0, "texture": ExtResource("44_dog")}, {"duration": 1.0, "texture": ExtResource("45_dog")}],
+"loop": 1,
+"name": &"latir_frente",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("46_dog")}, {"duration": 1.0, "texture": ExtResource("47_dog")}, {"duration": 1.0, "texture": ExtResource("48_dog")}, {"duration": 1.0, "texture": ExtResource("49_dog")}],
+"loop": 1,
+"name": &"latir_costas",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("50_dog")}, {"duration": 1.0, "texture": ExtResource("51_dog")}, {"duration": 1.0, "texture": ExtResource("52_dog")}, {"duration": 1.0, "texture": ExtResource("53_dog")}],
+"loop": 1,
+"name": &"latir_esquerda",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("54_dog")}, {"duration": 1.0, "texture": ExtResource("55_dog")}, {"duration": 1.0, "texture": ExtResource("56_dog")}, {"duration": 1.0, "texture": ExtResource("57_dog")}],
+"loop": 1,
+"name": &"latir_direita",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("58_dog")}, {"duration": 1.0, "texture": ExtResource("59_dog")}, {"duration": 1.0, "texture": ExtResource("60_dog")}, {"duration": 1.0, "texture": ExtResource("61_dog")}],
+"loop": 1,
+"name": &"farejar_frente",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("62_dog")}, {"duration": 1.0, "texture": ExtResource("63_dog")}, {"duration": 1.0, "texture": ExtResource("64_dog")}, {"duration": 1.0, "texture": ExtResource("65_dog")}],
+"loop": 1,
+"name": &"farejar_costas",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("66_dog")}, {"duration": 1.0, "texture": ExtResource("67_dog")}, {"duration": 1.0, "texture": ExtResource("68_dog")}, {"duration": 1.0, "texture": ExtResource("69_dog")}],
+"loop": 1,
+"name": &"farejar_esquerda",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("70_dog")}, {"duration": 1.0, "texture": ExtResource("71_dog")}, {"duration": 1.0, "texture": ExtResource("72_dog")}, {"duration": 1.0, "texture": ExtResource("73_dog")}],
+"loop": 1,
+"name": &"farejar_direita",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("74_dog")}, {"duration": 1.0, "texture": ExtResource("75_dog")}, {"duration": 1.0, "texture": ExtResource("76_dog")}, {"duration": 1.0, "texture": ExtResource("77_dog")}],
+"loop": 1,
+"name": &"pular_frente",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("78_dog")}, {"duration": 1.0, "texture": ExtResource("79_dog")}, {"duration": 1.0, "texture": ExtResource("80_dog")}, {"duration": 1.0, "texture": ExtResource("81_dog")}],
+"loop": 1,
+"name": &"pular_costas",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("82_dog")}, {"duration": 1.0, "texture": ExtResource("83_dog")}, {"duration": 1.0, "texture": ExtResource("84_dog")}, {"duration": 1.0, "texture": ExtResource("85_dog")}],
+"loop": 1,
+"name": &"pular_esquerda",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("86_dog")}, {"duration": 1.0, "texture": ExtResource("87_dog")}, {"duration": 1.0, "texture": ExtResource("88_dog")}, {"duration": 1.0, "texture": ExtResource("89_dog")}],
+"loop": 1,
+"name": &"pular_direita",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dog"]
+radius = 4.5
+
+[node name="cachorro" type="CharacterBody2D" unique_id=2040397923]
+motion_mode = 1
+script = ExtResource("1_dog")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2050055162]
+texture_filter = 1
+position = Vector2(0, -5)
+scale = Vector2(0.45, 0.45)
+sprite_frames = SubResource("SpriteFrames_1p3kp")
+animation = &"idle_frente"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=609518772]
+shape = SubResource("CircleShape2D_dog")
