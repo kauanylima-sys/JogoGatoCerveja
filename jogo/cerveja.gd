@@ -57,8 +57,15 @@ var posicao_inicial = Vector2.ZERO
 var avisando = false
 var tween_aviso: Tween
 var escalas_auto = {}
+var painel_mensagem: PanelContainer
 var rotulo_mensagem: Label
 var tween_mensagem: Tween
+var painel_objetivo: PanelContainer
+var titulo_objetivo: Label
+var rotulo_objetivo: Label
+var tween_objetivo: Tween
+var tween_busca: Tween
+var protegido_ate_ms: int = 0
 
 func _ready():
 	add_to_group("jogador")
@@ -83,29 +90,129 @@ func _ready():
 
 func _criar_mensagem():
 	var camada = CanvasLayer.new()
+	camada.layer = 20
 	add_child(camada)
+
+	var raiz = Control.new()
+	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	camada.add_child(raiz)
+
+	var estilo_objetivo = StyleBoxFlat.new()
+	estilo_objetivo.bg_color = Color(0.16078432, 0.1254902, 0.20784314, 1)
+	estilo_objetivo.border_width_left = 2
+	estilo_objetivo.border_width_top = 2
+	estilo_objetivo.border_width_right = 2
+	estilo_objetivo.border_width_bottom = 2
+	estilo_objetivo.border_color = Color(0.7137255, 0.48235294, 0.5686275, 1)
+	estilo_objetivo.corner_radius_top_left = 0
+	estilo_objetivo.corner_radius_top_right = 0
+	estilo_objetivo.corner_radius_bottom_right = 0
+	estilo_objetivo.corner_radius_bottom_left = 0
+	estilo_objetivo.content_margin_left = 10
+	estilo_objetivo.content_margin_top = 6
+	estilo_objetivo.content_margin_right = 10
+	estilo_objetivo.content_margin_bottom = 6
+
+	painel_objetivo = PanelContainer.new()
+	painel_objetivo.anchor_left = 0.5
+	painel_objetivo.anchor_right = 0.5
+	painel_objetivo.offset_left = -200
+	painel_objetivo.offset_right = 200
+	painel_objetivo.offset_top = 10
+	painel_objetivo.offset_bottom = 84
+	painel_objetivo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	painel_objetivo.add_theme_stylebox_override("panel", estilo_objetivo)
+	painel_objetivo.modulate.a = 0.0
+	raiz.add_child(painel_objetivo)
+
+	var caixa_objetivo = VBoxContainer.new()
+	caixa_objetivo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	caixa_objetivo.add_theme_constant_override("separation", 2)
+	painel_objetivo.add_child(caixa_objetivo)
+
+	titulo_objetivo = Label.new()
+	titulo_objetivo.text = "MISSÃO ATUAL"
+	titulo_objetivo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	titulo_objetivo.add_theme_font_size_override("font_size", 13)
+	titulo_objetivo.add_theme_color_override("font_color", Color(1, 0.8901961, 0.76862746, 1))
+	titulo_objetivo.add_theme_color_override("font_outline_color", Color(0.05, 0.07, 0.05))
+	titulo_objetivo.add_theme_constant_override("outline_size", 0)
+	caixa_objetivo.add_child(titulo_objetivo)
+
+	rotulo_objetivo = Label.new()
+	rotulo_objetivo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	rotulo_objetivo.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	rotulo_objetivo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	rotulo_objetivo.add_theme_font_size_override("font_size", 17)
+	rotulo_objetivo.add_theme_color_override("font_color", Color(0.9607843, 0.9019608, 0.8627451, 1))
+	rotulo_objetivo.add_theme_color_override("font_outline_color", Color(0.05, 0.07, 0.05))
+	rotulo_objetivo.add_theme_constant_override("outline_size", 0)
+	caixa_objetivo.add_child(rotulo_objetivo)
+
+	var estilo_mensagem = StyleBoxFlat.new()
+	estilo_mensagem.bg_color = Color(0.16078432, 0.1254902, 0.20784314, 1)
+	estilo_mensagem.border_width_left = 2
+	estilo_mensagem.border_width_top = 2
+	estilo_mensagem.border_width_right = 2
+	estilo_mensagem.border_width_bottom = 2
+	estilo_mensagem.border_color = Color(0.7137255, 0.48235294, 0.5686275, 1)
+	estilo_mensagem.corner_radius_top_left = 0
+	estilo_mensagem.corner_radius_top_right = 0
+	estilo_mensagem.corner_radius_bottom_right = 0
+	estilo_mensagem.corner_radius_bottom_left = 0
+	estilo_mensagem.content_margin_left = 8
+	estilo_mensagem.content_margin_top = 5
+	estilo_mensagem.content_margin_right = 8
+	estilo_mensagem.content_margin_bottom = 5
+
+	painel_mensagem = PanelContainer.new()
+	painel_mensagem.anchor_left = 0.5
+	painel_mensagem.anchor_right = 0.5
+	painel_mensagem.offset_left = -155
+	painel_mensagem.offset_right = 155
+	painel_mensagem.offset_top = 92
+	painel_mensagem.offset_bottom = 124
+	painel_mensagem.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	painel_mensagem.add_theme_stylebox_override("panel", estilo_mensagem)
+	painel_mensagem.modulate.a = 0.0
+	raiz.add_child(painel_mensagem)
+
 	rotulo_mensagem = Label.new()
-	rotulo_mensagem.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	rotulo_mensagem.offset_top = 16
-	rotulo_mensagem.offset_bottom = 48
 	rotulo_mensagem.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	rotulo_mensagem.add_theme_font_size_override("font_size", 20)
-	rotulo_mensagem.add_theme_color_override("font_outline_color", Color.BLACK)
-	rotulo_mensagem.add_theme_constant_override("outline_size", 6)
-	rotulo_mensagem.modulate.a = 0.0
-	camada.add_child(rotulo_mensagem)
+	rotulo_mensagem.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	rotulo_mensagem.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	rotulo_mensagem.add_theme_font_size_override("font_size", 15)
+	rotulo_mensagem.add_theme_color_override("font_color", Color(0.9607843, 0.9019608, 0.8627451, 1))
+	rotulo_mensagem.add_theme_color_override("font_outline_color", Color(0.05, 0.07, 0.05))
+	rotulo_mensagem.add_theme_constant_override("outline_size", 0)
+	painel_mensagem.add_child(rotulo_mensagem)
 
 func _mostrar_mensagem(texto: String, duracao: float = 3.0):
 	print(texto)
-	if rotulo_mensagem == null:
+	if rotulo_mensagem == null or painel_mensagem == null:
 		return
 	rotulo_mensagem.text = texto
 	if tween_mensagem:
 		tween_mensagem.kill()
-	rotulo_mensagem.modulate.a = 1.0
+	painel_mensagem.modulate.a = 1.0
 	tween_mensagem = create_tween()
 	tween_mensagem.tween_interval(duracao)
-	tween_mensagem.tween_property(rotulo_mensagem, "modulate:a", 0.0, 0.5)
+	tween_mensagem.tween_property(painel_mensagem, "modulate:a", 0.0, 0.4)
+
+func _mostrar_objetivo(texto: String, destacar: bool = true):
+	if rotulo_objetivo == null or painel_objetivo == null:
+		return
+	rotulo_objetivo.text = texto
+	if tween_objetivo:
+		tween_objetivo.kill()
+	painel_objetivo.modulate.a = 1.0
+	if destacar:
+		tween_objetivo = create_tween()
+		tween_objetivo.tween_property(painel_objetivo, "scale", Vector2(1.03, 1.03), 0.12)
+		tween_objetivo.tween_property(painel_objetivo, "scale", Vector2.ONE, 0.16)
+	else:
+		painel_objetivo.scale = Vector2.ONE
 
 func _configurar_camera():
 	var camera = get_viewport().get_camera_2d()
@@ -215,11 +322,13 @@ func _procurar():
 	_tocar("idle")
 
 	var tween = create_tween()
+	tween_busca = tween
 	tween.tween_property(anim, "rotation_degrees", -8.0, 0.2)
 	tween.tween_property(anim, "rotation_degrees", 8.0, 0.4)
 	tween.tween_property(anim, "rotation_degrees", 0.0, 0.2)
 	tween.set_loops(2)
 	await tween.finished
+	tween_busca = null
 
 	anim.rotation_degrees = 0.0
 	buscando = false
@@ -299,10 +408,27 @@ func _parar_aviso():
 		tween_aviso.kill()
 	anim.modulate = Color.WHITE
 
-func _perder_vida_por_tempo():
+func invulneravel_a_cachorros() -> bool:
+	return Time.get_ticks_msec() < protegido_ate_ms
+
+func receber_dano_cachorro() -> void:
+	if morto or venceu or comendo or get_meta("em_dialogo", false) or invulneravel_a_cachorros():
+		return
+	protegido_ate_ms = Time.get_ticks_msec() + 2500
+	# Cancela a busca pendente para não encontrar o peixe depois do ataque.
+	if tween_busca and tween_busca.is_valid():
+		tween_busca.kill()
+	tween_busca = null
+	buscando = false
+	anim.rotation_degrees = 0.0
+	velocity = Vector2.ZERO
+	_mostrar_mensagem("O cachorro te alcançou! Vida: %d/%d" % [maxi(vida - 1, 0), VIDA_MAXIMA], 3.0)
+	_perder_vida_por_tempo(true)
+
+func _perder_vida_por_tempo(por_cachorro: bool = false):
 	vida -= 1
 	_parar_aviso()
-	print("Tempo esgotado! Vida: ", vida)
+	print("Cachorro! Vida: " if por_cachorro else "Tempo esgotado! Vida: ", vida)
 
 	if vida <= 0:
 		morto = true

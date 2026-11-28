@@ -6,6 +6,10 @@
 [ext_resource type="Texture2D" uid="uid://bsf2o6kotq2bx" path="res://assets/sprite_pack_city/2_elementos_decorativos/decoracoes_fase1_grade16.png" id="3_dxhdy"]
 [ext_resource type="PackedScene" uid="uid://g5s4ap6h44ab" path="res://amora.tscn" id="5_4qlj5"]
 [ext_resource type="PackedScene" uid="uid://cvfyopjw5ika1" path="res://cerveja.tscn" id="5_vad0t"]
+[ext_resource type="PackedScene" uid="uid://cqwft1lagr8sn" path="res://dialogo.tscn" id="6_dialogo"]
+[ext_resource type="PackedScene" uid="uid://h3mkkluu04a" path="res://peixe.tscn" id="7_peixe"]
+[ext_resource type="PackedScene" uid="uid://bu2ldyi8ldvs1" path="res://cachorro.tscn" id="8_cachorro"]
+[ext_resource type="Script" uid="uid://dtjlnwnpe7wwg" path="res://navegacao_cachorros.gd" id="9_navegacao"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4qlj5"]
 texture = ExtResource("1_lruuj")
@@ -38,6 +42,99 @@ texture = ExtResource("1_lruuj")
 
 [sub_resource type="TileSet" id="TileSet_x6l0x"]
 sources/3 = SubResource("TileSetAtlasSource_4qlj5")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7gror"]
+texture = ExtResource("3_dxhdy")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -4.9619427, 8, -4.787838, 8, 2.1762905, -8, 1.828085)
+2:0/0 = 0
+4:0/0 = 0
+6:0/0 = 0
+8:0/0 = 0
+10:0/0 = 0
+12:0/0 = 0
+14:0/0 = 0
+16:0/0 = 0
+18:0/0 = 0
+20:0/0 = 0
+22:0/0 = 0
+6:1/0 = 0
+12:1/0 = 0
+18:1/0 = 0
+20:1/0 = 0
+0:3/0 = 0
+2:3/0 = 0
+4:3/0 = 0
+0:4/0 = 0
+2:4/0 = 0
+4:4/0 = 0
+0:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+8:6/0 = 0
+10:6/0 = 0
+12:6/0 = 0
+14:6/0 = 0
+16:6/0 = 0
+18:6/0 = 0
+20:6/0 = 0
+22:6/0 = 0
+0:7/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+2:8/0 = 0
+3:8/0 = 0
+5:8/0 = 0
+6:8/0 = 0
+5:9/0 = 0
+6:9/0 = 0
+0:11/0 = 0
+2:11/0 = 0
+4:11/0 = 0
+0:13/0 = 0
+2:13/0 = 0
+4:13/0 = 0
+4:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -4.9619427, 8, -4.787838, 8, 2.1762905, -8, 1.828085)
+6:13/0 = 0
+6:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -4.9619427, 8, -4.787838, 8, 2.1762905, -8, 1.828085)
+7:13/0 = 0
+7:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -4.9619427, 8, -4.787838, 8, 2.1762905, -8, 1.828085)
+0:14/0 = 0
+2:14/0 = 0
+4:14/0 = 0
+4:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -4.9619427, 8, -4.787838, 8, 2.1762905, -8, 1.828085)
+6:14/0 = 0
+7:14/0 = 0
+6:15/0 = 0
+6:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -4.9619427, 8, -4.787838, 8, 2.1762905, -8, 1.828085)
+7:15/0 = 0
+7:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -4.9619427, 8, -4.787838, 8, 2.1762905, -8, 1.828085)
+0:17/0 = 0
+1:17/0 = 0
+3:17/0 = 0
+5:17/0 = 0
+7:17/0 = 0
+9:17/0 = 0
+0:19/0 = 0
+2:19/0 = 0
+4:19/0 = 0
+6:19/0 = 0
+8:19/0 = 0
+10:19/0 = 0
+12:19/0 = 0
+14:19/0 = 0
+0:20/0 = 0
+2:20/0 = 0
+4:20/0 = 0
+6:20/0 = 0
+8:20/0 = 0
+10:20/0 = 0
+12:20/0 = 0
+14:20/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dxhdy"]
 texture = ExtResource("1_advy3")
@@ -143,6 +240,7 @@ texture = ExtResource("1_advy3")
 [sub_resource type="TileSet" id="TileSet_cqmg7"]
 physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_dxhdy")
+sources/0 = SubResource("TileSetAtlasSource_7gror")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_advy3"]
 texture = ExtResource("1_advy3")
@@ -396,6 +494,7 @@ tile_set = SubResource("TileSet_52e3l")
 
 [node name="fonte" type="TileMapLayer" parent="." unique_id=275940120]
 z_index = 1
+position = Vector2(11, 7)
 scale = Vector2(2.1824095, 1.9249066)
 tile_map_data = PackedByteArray("AAAQAPn/AQAGAA0AAAAQAPr/AQAGAA4AAAARAPn/AQAHAA0AAAARAPr/AQAHAA4AAAAQAPv/AQAGAA8AAAARAPv/AQAHAA8AAAA=")
 tile_set = SubResource("TileSet_cqmg7")
@@ -417,3 +516,29 @@ shape = SubResource("SegmentShape2D_dxhdy")
 [node name="baixo" type="CollisionShape2D" parent="limitesMapa" unique_id=442426596]
 position = Vector2(104, 96)
 shape = SubResource("SegmentShape2D_dxhdy")
+
+[node name="dialogo" parent="." unique_id=260886216 instance=ExtResource("6_dialogo")]
+
+[node name="Peixe" parent="." unique_id=1348300753 instance=ExtResource("7_peixe")]
+visible = false
+position = Vector2(184, -199.00002)
+scale = Vector2(0.8076923, 0.78571427)
+
+[node name="NavegacaoCachorros" type="Node2D" parent="." unique_id=1965724829]
+script = ExtResource("9_navegacao")
+
+[node name="cachorro1" parent="." unique_id=1026436404 instance=ExtResource("8_cachorro")]
+position = Vector2(368, -176)
+raio_deteccao = 45.0
+distancia_desistir = 100.0
+tempo_maximo_perseguicao = 8.0
+pontos_patrulha = PackedVector2Array(368, -176, 416, -176, 416, -152, 368, -152)
+
+[node name="cachorro2" parent="." unique_id=690534908 instance=ExtResource("8_cachorro")]
+position = Vector2(224, -224)
+velocidade_patrulha = 18.0
+velocidade_perseguicao = 65.0
+raio_deteccao = 45.0
+distancia_desistir = 100.0
+tempo_maximo_perseguicao = 8.0
+pontos_patrulha = PackedVector2Array(224, -224, 264, -224, 264, -176, 224, -176)
