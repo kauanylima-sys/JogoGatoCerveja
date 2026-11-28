@@ -343,7 +343,7 @@ scale = Vector2(0.313, 0.3)
 sprite_frames = SubResource("SpriteFrames_oi2um")
 animation = &"walk"
 autoplay = "blink"
-frame_progress = 0.60192645
+frame_progress = 0.2279981
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1051260715]
 position = Vector2(5, 6)

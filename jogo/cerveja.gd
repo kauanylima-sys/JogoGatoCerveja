@@ -15,9 +15,23 @@ const FATOR_TAMANHO = 0.5
 const ZOOM_CAMERA = Vector2(3.5, 3.5)
 const AJUSTE_VERTICAL = 0.52
 const AJUSTE_HORIZONTAL = 1.0
-const PASSO_WALK = 90.0
-const FPS_WALK_MIN = 6.0
+const FATOR_PASSO_WALK = 0.5
+const FATOR_PASSO_RUN = 0.8
+const FPS_WALK_MIN = 10.0
 const FPS_WALK_MAX = 24.0
+const FPS_RUN_MIN = 14.0
+const FPS_RUN_MAX = 30.0
+const REMOVER_QUADROS_REPETIDOS = true
+const DEBUG_ANIMACAO = false
+const ESTABILIZAR_QUADROS = false
+const COR_CORACAO_CHEIO = Color(0.91, 0.31, 0.38)
+const COR_CORACAO_VAZIO = Color(0.3, 0.22, 0.36)
+const COR_CORACAO_CONTORNO = Color(0.09, 0.05, 0.12)
+const COR_CORACAO_BRILHO = Color(1.0, 0.68, 0.72)
+const COR_PAINEL_FUNDO = Color(0.15, 0.1, 0.19, 0.92)
+const COR_PAINEL_BORDA = Color(0.85, 0.5, 0.55)
+const LARGURA_CORACAO = 39.0
+const ALTURA_CORACAO = 36.0
 const CENA_VITORIA = "res://vitoria.tscn"
 const PASTA_COMER = "res://cat_eating/frames/eat_once_%02d.png"
 const DURACOES_COMER = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 4]
@@ -37,6 +51,73 @@ const ESCALAS = {
 	"walk_down": 0.3,
 	"eat": 0.3,
 }
+
+class CoracaoDesenho extends Control:
+	const FORMA = [
+		".XXX...XXX.",
+		"XXXXX.XXXXX",
+		"XXXXXXXXXXX",
+		"XXXXXXXXXXX",
+		"XXXXXXXXXXX",
+		".XXXXXXXXX.",
+		"..XXXXXXX..",
+		"...XXXXX...",
+		"....XXX....",
+		".....X.....",
+	]
+	const BRILHOS = [Vector2i(1, 1), Vector2i(2, 1), Vector2i(1, 2)]
+
+	var cor_cheio := Color(0.91, 0.31, 0.38)
+	var cor_vazio := Color(0.3, 0.22, 0.36)
+	var cor_contorno := Color(0.09, 0.05, 0.12)
+	var cor_brilho := Color(1.0, 0.68, 0.72)
+	var _pixel := 3.0
+	var _linhas_cheias := 10
+	var preenchimento := 1.0:
+		set(valor):
+			preenchimento = clamp(valor, 0.0, 1.0)
+			var linhas = int(ceil(preenchimento * FORMA.size()))
+			if linhas != _linhas_cheias:
+				_linhas_cheias = linhas
+				queue_redraw()
+
+	func _init(largura: float, altura: float):
+		custom_minimum_size = Vector2(largura, altura)
+		size = Vector2(largura, altura)
+		_pixel = max(1.0, floor(min(largura / 13.0, altura / 12.0)))
+
+	func _tem(x: int, y: int) -> bool:
+		if y < 0 or y >= FORMA.size() or x < 0 or x >= FORMA[0].length():
+			return false
+		return FORMA[y].substr(x, 1) == "X"
+
+	func _quadrado(x: int, y: int, desloc: Vector2, cor: Color):
+		draw_rect(Rect2(desloc + Vector2(x + 1, y + 1) * _pixel, Vector2(_pixel, _pixel)), cor)
+
+	func _draw():
+		var largura_forma = FORMA[0].length()
+		var altura_forma = FORMA.size()
+		var desloc = Vector2(
+			(size.x - (largura_forma + 2) * _pixel) / 2.0,
+			(size.y - (altura_forma + 2) * _pixel) / 2.0
+		).floor()
+		var primeira_cheia = altura_forma - _linhas_cheias
+
+		for y in range(-1, altura_forma + 1):
+			for x in range(-1, largura_forma + 1):
+				if _tem(x, y):
+					continue
+				if _tem(x - 1, y) or _tem(x + 1, y) or _tem(x, y - 1) or _tem(x, y + 1):
+					_quadrado(x, y, desloc, cor_contorno)
+
+		for y in altura_forma:
+			for x in largura_forma:
+				if _tem(x, y):
+					_quadrado(x, y, desloc, cor_cheio if y >= primeira_cheia else cor_vazio)
+
+		for pos in BRILHOS:
+			if pos.y >= primeira_cheia:
+				_quadrado(pos.x, pos.y, desloc, cor_brilho)
 
 @onready var anim = $AnimatedSprite2D
 
@@ -58,6 +139,8 @@ var escalas_auto = {}
 var offsets_quadros = {}
 var rotulo_mensagem: Label
 var tween_mensagem: Tween
+var caixa_vidas: HBoxContainer
+var coracoes: Array = []
 
 func _ready():
 	add_to_group("jogador")
@@ -70,18 +153,30 @@ func _ready():
 	_criar_acao("correr", [KEY_SHIFT])
 	_criar_acao("procurar", [KEY_E])
 	_adicionar_animacao_comer()
+
 	for nome in ["blink", "lick", "eat"]:
 		if anim.sprite_frames.has_animation(nome):
 			anim.sprite_frames.set_animation_loop(nome, false)
+
+	for nome in ["idle", "walk", "run", "walk_up", "walk_down"]:
+		if anim.sprite_frames.has_animation(nome):
+			anim.sprite_frames.set_animation_loop(nome, true)
+
+	if REMOVER_QUADROS_REPETIDOS:
+		for nome in ["walk", "run", "walk_up", "walk_down"]:
+			_remover_quadros_repetidos(nome)
+
 	anim.animation_finished.connect(_ao_terminar_animacao)
 	_ajustar_escalas_verticais()
 	_ajustar_escala_comer()
 	_ajustar_escalas_horizontais()
-	_ajustar_velocidade_walk()
-	_estabilizar_quadros()
+	_ajustar_velocidade_andar()
+	if ESTABILIZAR_QUADROS:
+		_estabilizar_quadros()
 	anim.frame_changed.connect(_ao_mudar_quadro)
 	_configurar_camera()
 	_criar_mensagem()
+	_criar_vidas()
 	_tocar("idle")
 
 func _criar_mensagem():
@@ -110,6 +205,49 @@ func _mostrar_mensagem(texto: String, duracao: float = 3.0):
 	tween_mensagem.tween_interval(duracao)
 	tween_mensagem.tween_property(rotulo_mensagem, "modulate:a", 0.0, 0.5)
 
+func _criar_vidas():
+	var camada = CanvasLayer.new()
+	camada.layer = 50
+	add_child(camada)
+
+	var painel = PanelContainer.new()
+	painel.position = Vector2(12, 12)
+	var estilo = StyleBoxFlat.new()
+	estilo.bg_color = COR_PAINEL_FUNDO
+	estilo.border_color = COR_PAINEL_BORDA
+	estilo.set_border_width_all(2)
+	estilo.set_corner_radius_all(3)
+	estilo.set_content_margin_all(8)
+	painel.add_theme_stylebox_override("panel", estilo)
+	camada.add_child(painel)
+
+	caixa_vidas = HBoxContainer.new()
+	caixa_vidas.add_theme_constant_override("separation", 4)
+	painel.add_child(caixa_vidas)
+
+	for i in VIDA_MAXIMA:
+		var coracao = CoracaoDesenho.new(LARGURA_CORACAO, ALTURA_CORACAO)
+		coracao.cor_cheio = COR_CORACAO_CHEIO
+		coracao.cor_vazio = COR_CORACAO_VAZIO
+		coracao.cor_contorno = COR_CORACAO_CONTORNO
+		coracao.cor_brilho = COR_CORACAO_BRILHO
+		caixa_vidas.add_child(coracao)
+		coracoes.append(coracao)
+
+	_atualizar_vidas()
+
+func _atualizar_vidas():
+	if caixa_vidas == null:
+		return
+	var fracao_tempo = clamp(tempo_restante / TEMPO_PARA_ACHAR_PEIXE, 0.0, 1.0)
+	for i in coracoes.size():
+		var preenchimento = 0.0
+		if i < vida - 1:
+			preenchimento = 1.0
+		elif i == vida - 1:
+			preenchimento = fracao_tempo
+		coracoes[i].preenchimento = preenchimento
+
 func _configurar_camera():
 	var camera = get_viewport().get_camera_2d()
 	if camera == null:
@@ -122,7 +260,6 @@ func _configurar_camera():
 	camera.process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
 
 func _physics_process(delta):
-
 	if get_meta("em_dialogo", false):
 		velocity = Vector2.ZERO
 		move_and_slide()
@@ -137,6 +274,8 @@ func _physics_process(delta):
 	if tempo_restante <= 0.0:
 		_perder_vida_por_tempo()
 		return
+
+	_atualizar_vidas()
 
 	if tempo_restante <= TEMPO_AVISO and not avisando:
 		_iniciar_aviso()
@@ -190,6 +329,7 @@ func comer(tipo: String):
 		tempo_restante = TEMPO_PARA_ACHAR_PEIXE
 		_parar_aviso()
 		vida = min(vida + 1, VIDA_MAXIMA)
+		_atualizar_vidas()
 		print("Nhac! Vida: ", vida)
 		_comecar_a_comer()
 		venceu = true
@@ -358,6 +498,7 @@ func _parar_aviso():
 
 func _perder_vida_por_tempo():
 	vida -= 1
+	_atualizar_vidas()
 	_parar_aviso()
 	print("Tempo esgotado! Vida: ", vida)
 
@@ -458,16 +599,48 @@ func _ajustar_escalas_horizontais():
 			continue
 		escalas_auto[nome] = ESCALAS["idle"] * altura_ref / altura * AJUSTE_HORIZONTAL
 
-func _ajustar_velocidade_walk():
-	if not anim.sprite_frames.has_animation("walk"):
+func _remover_quadros_repetidos(nome: String):
+	if not anim.sprite_frames.has_animation(nome):
 		return
-	var quadros = anim.sprite_frames.get_frame_count("walk")
+	var frames: SpriteFrames = anim.sprite_frames
+	var i = frames.get_frame_count(nome) - 1
+	while i > 0:
+		if _texturas_iguais(frames.get_frame_texture(nome, i), frames.get_frame_texture(nome, i - 1)):
+			frames.remove_frame(nome, i)
+			if DEBUG_ANIMACAO:
+				print("[anim] ", nome, ": quadro ", i, " repetido removido")
+		i -= 1
+
+func _texturas_iguais(a: Texture2D, b: Texture2D) -> bool:
+	if a == null or b == null:
+		return false
+	if a == b:
+		return true
+	var imagem_a = a.get_image()
+	var imagem_b = b.get_image()
+	if imagem_a == null or imagem_b == null:
+		return false
+	if imagem_a.get_size() != imagem_b.get_size():
+		return false
+	return imagem_a.get_data() == imagem_b.get_data()
+
+func _ajustar_velocidade_andar():
+	_ajustar_fps_movimento("walk", VELOCIDADE_ANDAR, FATOR_PASSO_WALK, FPS_WALK_MIN, FPS_WALK_MAX)
+	_ajustar_fps_movimento("run", VELOCIDADE_CORRER, FATOR_PASSO_RUN, FPS_RUN_MIN, FPS_RUN_MAX)
+
+func _ajustar_fps_movimento(nome: String, velocidade: float, fator_passo: float, fps_min: float, fps_max: float):
+	if not anim.sprite_frames.has_animation(nome):
+		return
+	var quadros = anim.sprite_frames.get_frame_count(nome)
 	if quadros <= 0:
 		return
-	var ciclos_por_segundo = VELOCIDADE_ANDAR / PASSO_WALK
-	var fps = clamp(ciclos_por_segundo * quadros, FPS_WALK_MIN, FPS_WALK_MAX)
-	anim.sprite_frames.set_animation_speed("walk", fps)
-	anim.sprite_frames.set_animation_loop("walk", true)
+	var escala = escalas_auto.get(nome, ESCALAS.get(nome, 0.3)) * FATOR_TAMANHO
+	var passo = max(_largura_visivel(nome) * escala * fator_passo, 1.0)
+	var ciclos_por_segundo = velocidade / passo
+	var fps = clamp(ciclos_por_segundo * quadros, fps_min, fps_max)
+	anim.sprite_frames.set_animation_speed(nome, fps)
+	if DEBUG_ANIMACAO:
+		print("[anim] ", nome, " quadros=", quadros, " passo=", passo, " fps=", fps)
 
 func _estabilizar_quadros():
 	for nome in ["walk", "run", "walk_up", "walk_down"]:
@@ -526,7 +699,7 @@ func _adicionar_animacao_comer():
 		frames.remove_animation("eat")
 
 func _ajustar_escala_comer():
-	var largura_ref = _largura_visivel("idle")
+	var largura_ref = _largura_visivel("idale")
 	var largura_comer = _largura_visivel("eat")
 	if largura_ref <= 0.0 or largura_comer <= 0.0:
 		return
