@@ -5,22 +5,19 @@ signal busca_sem_resultado
 const VELOCIDADE_ANDAR = 80.0
 const VELOCIDADE_CORRER = 160.0
 const VIDA_MAXIMA = 3
-
 const ACELERACAO = 900.0
 const FRICCAO = 1200.0
-
 const TEMPO_PARA_PISCAR = 4.0
 const TEMPO_PARA_ACHAR_PEIXE = 60.0
-const TEMPO_AVISO = 10.0
-
+const TEMPO_AVISO = 10.
 const RAIO_BUSCA = 40.0
-
 const FATOR_TAMANHO = 0.5
 const ZOOM_CAMERA = Vector2(3.5, 3.5)
 const AJUSTE_VERTICAL = 0.52
-
 const AJUSTE_HORIZONTAL = 1.0
-
+const PASSO_WALK = 90.0
+const FPS_WALK_MIN = 6.0
+const FPS_WALK_MAX = 24.0
 const PASTA_COMER = "res://cat_eating/frames/eat_once_%02d.png"
 const DURACOES_COMER = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 4]
 const VELOCIDADE_COMER = 6.0
@@ -57,11 +54,13 @@ var posicao_inicial = Vector2.ZERO
 var avisando = false
 var tween_aviso: Tween
 var escalas_auto = {}
+var offsets_quadros = {}
 var rotulo_mensagem: Label
 var tween_mensagem: Tween
 
 func _ready():
 	add_to_group("jogador")
+	anim.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	posicao_inicial = global_position
 	_criar_acao("norte", [KEY_W, KEY_UP])
 	_criar_acao("sul", [KEY_S, KEY_DOWN])
@@ -77,6 +76,9 @@ func _ready():
 	_ajustar_escalas_verticais()
 	_ajustar_escala_comer()
 	_ajustar_escalas_horizontais()
+	_ajustar_velocidade_walk()
+	_estabilizar_quadros()
+	anim.frame_changed.connect(_ao_mudar_quadro)
 	_configurar_camera()
 	_criar_mensagem()
 	_tocar("idle")
@@ -116,6 +118,7 @@ func _configurar_camera():
 	camera.zoom = ZOOM_CAMERA
 	camera.position_smoothing_enabled = true
 	camera.position_smoothing_speed = 8.0
+	camera.process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
 
 func _physics_process(delta):
 
@@ -227,7 +230,6 @@ func _procurar():
 	if morto or venceu:
 		return
 
-	# A fase pode bloquear a busca até a missão ser liberada.
 	if not get_meta("busca_liberada", true):
 		_mostrar_mensagem("Nada por aqui...")
 		busca_sem_resultado.emit()
@@ -401,10 +403,49 @@ func _ajustar_escalas_horizontais():
 			continue
 		escalas_auto[nome] = ESCALAS["idle"] * altura_ref / altura * AJUSTE_HORIZONTAL
 
+func _ajustar_velocidade_walk():
+	if not anim.sprite_frames.has_animation("walk"):
+		return
+	var quadros = anim.sprite_frames.get_frame_count("walk")
+	if quadros <= 0:
+		return
+	var ciclos_por_segundo = VELOCIDADE_ANDAR / PASSO_WALK
+	var fps = clamp(ciclos_por_segundo * quadros, FPS_WALK_MIN, FPS_WALK_MAX)
+	anim.sprite_frames.set_animation_speed("walk", fps)
+	anim.sprite_frames.set_animation_loop("walk", true)
+
+func _estabilizar_quadros():
+	for nome in ["walk", "run", "walk_up", "walk_down"]:
+		if not anim.sprite_frames.has_animation(nome):
+			continue
+		var total = anim.sprite_frames.get_frame_count(nome)
+		var base_ref = 0.0
+		var lista = []
+		for i in total:
+			var textura = anim.sprite_frames.get_frame_texture(nome, i)
+			if textura == null:
+				lista.append(0.0)
+				continue
+			var imagem = textura.get_image()
+			if imagem == null:
+				lista.append(0.0)
+				continue
+			var base = float(imagem.get_used_rect().end.y)
+			if i == 0:
+				base_ref = base
+			lista.append(base_ref - base)
+		offsets_quadros[nome] = lista
+
+func _ao_mudar_quadro():
+	var base = OFFSETS.get(anim.animation, Vector2.ZERO)
+	var lista = offsets_quadros.get(anim.animation, null)
+	if lista != null and anim.frame < lista.size():
+		base += Vector2(0.0, lista[anim.frame])
+	anim.offset = base
+
 func _adicionar_animacao_comer():
 	if anim.sprite_frames.has_animation("eat"):
 		return
-	# Na fase 1, reaproveita os quadros de comer já presentes na cena.
 	if get_meta("usar_animacao_eating", false) and anim.sprite_frames.has_animation("eating"):
 		anim.sprite_frames = anim.sprite_frames.duplicate() as SpriteFrames
 		var existentes: SpriteFrames = anim.sprite_frames
@@ -444,3 +485,4 @@ func _tocar(nome: String):
 	var escala = escalas_auto.get(nome, ESCALAS.get(nome, 0.3))
 	anim.scale = Vector2.ONE * escala * FATOR_TAMANHO
 	anim.play(nome)
+	_ao_mudar_quadro()
