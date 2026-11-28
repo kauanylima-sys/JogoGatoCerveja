@@ -18,6 +18,7 @@ const AJUSTE_HORIZONTAL = 1.0
 const PASSO_WALK = 90.0
 const FPS_WALK_MIN = 6.0
 const FPS_WALK_MAX = 24.0
+const CENA_VITORIA = "res://vitoria.tscn"
 const PASTA_COMER = "res://cat_eating/frames/eat_once_%02d.png"
 const DURACOES_COMER = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 4]
 const VELOCIDADE_COMER = 6.0
@@ -269,8 +270,62 @@ func _passar_de_fase():
 	var caminho = _caminho_da_proxima_fase()
 	if caminho == "":
 		print("Vitoria!!")
+		await _mostrar_banner_vitoria()
+		get_tree().change_scene_to_file(CENA_VITORIA)
 		return
 	get_tree().change_scene_to_file(caminho)
+
+func _mostrar_banner_vitoria():
+	var camada = CanvasLayer.new()
+	camada.layer = 100
+	add_child(camada)
+
+	var fundo = ColorRect.new()
+	fundo.color = Color(0, 0, 0, 0.6)
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fundo.modulate.a = 0.0
+	camada.add_child(fundo)
+
+	var centro = CenterContainer.new()
+	centro.set_anchors_preset(Control.PRESET_FULL_RECT)
+	camada.add_child(centro)
+
+	var caixa = VBoxContainer.new()
+	caixa.add_theme_constant_override("separation", 12)
+	centro.add_child(caixa)
+
+	var titulo = Label.new()
+	titulo.text = "Missão cumprida!"
+	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	titulo.add_theme_font_size_override("font_size", 48)
+	titulo.add_theme_color_override("font_color", Color(1.0, 0.75, 0.3))
+	titulo.add_theme_color_override("font_outline_color", Color.BLACK)
+	titulo.add_theme_constant_override("outline_size", 8)
+	titulo.modulate.a = 0.0
+	caixa.add_child(titulo)
+
+	var sub = Label.new()
+	sub.text = "O gato achou o peixe e matou a fome."
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sub.add_theme_font_size_override("font_size", 22)
+	sub.add_theme_color_override("font_outline_color", Color.BLACK)
+	sub.add_theme_constant_override("outline_size", 6)
+	sub.modulate.a = 0.0
+	caixa.add_child(sub)
+
+	var preto = ColorRect.new()
+	preto.color = Color.BLACK
+	preto.set_anchors_preset(Control.PRESET_FULL_RECT)
+	preto.modulate.a = 0.0
+	camada.add_child(preto)
+
+	var tween = create_tween()
+	tween.tween_property(fundo, "modulate:a", 1.0, 0.5)
+	tween.tween_property(titulo, "modulate:a", 1.0, 0.6)
+	tween.tween_property(sub, "modulate:a", 1.0, 0.6)
+	tween.tween_interval(2.0)
+	tween.tween_property(preto, "modulate:a", 1.0, 0.6)
+	await tween.finished
 
 func _caminho_da_proxima_fase() -> String:
 	var atual = get_tree().current_scene.scene_file_path
