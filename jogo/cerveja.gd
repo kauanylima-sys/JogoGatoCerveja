@@ -517,9 +517,9 @@ func _passar_de_fase():
 	await get_tree().create_timer(1.5).timeout
 
 	var caminho = _caminho_da_proxima_fase()
+	await _mostrar_banner_vitoria()
 	if caminho == "":
 		print("Vitoria!!")
-		await _mostrar_banner_vitoria()
 		get_tree().change_scene_to_file(CENA_VITORIA)
 		return
 	get_tree().change_scene_to_file(caminho)

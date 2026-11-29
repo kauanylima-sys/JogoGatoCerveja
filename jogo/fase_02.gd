@@ -26,22 +26,21 @@ func _on_amora_interacao_solicitada() -> void:
 	if dialogo.dialogo_ativo or cerveja.buscando or cerveja.comendo or cerveja.morto or cerveja.venceu:
 		return
 
-	var retrato_amora: Texture2D = amora.obter_retrato()
 	var conversa: Array[Dictionary] = []
 	if not conversou_com_amora:
 		conversa = [
-			{"nome": "Gata desconhecida", "texto": "Você não é daqui, né? Está andando feito um humano perdido.", "retrato": retrato_amora},
+			{"nome": "Gata desconhecida", "texto": "Você não é daqui, né? Está andando feito um humano perdido.", "retrato": preload("res://assets/retratos/amora/normal.png")},
 			{"nome": "Cerveja", "texto": "Perdido? Meu nome é Cerveja. Estou procurando comida, só isso.", "retrato": preload("res://assets/retratos/cerveja/01_neutro.png")},
-			{"nome": "Amora", "texto": "Sou Amora. Aqui tem comida, mas é preciso saber onde pisar.", "retrato": retrato_amora},
+			{"nome": "Amora", "texto": "Sou Amora. Aqui tem comida, mas é preciso saber onde pisar.", "retrato": preload("res://assets/retratos/amora/normal.png")},
 			{"nome": "Cerveja", "texto": "E o que poderia me impedir de conseguir um peixe?", "retrato": preload("res://assets/retratos/cerveja/06_pensativo.png")},
-			{"nome": "Amora", "texto": "Os cachorros que rondam o parque. Observe o caminho e espere que passem antes de correr.", "retrato": retrato_amora},
-			{"nome": "Amora", "texto": "Siga ao norte até a fonte e depois procure por cestas de pequenique ao oeste.", "retrato": retrato_amora},
+			{"nome": "Amora", "texto": "Os cachorros que rondam o parque. Observe o caminho e espere que passem antes de correr.", "retrato": preload("res://assets/retratos/amora/normal.png")},
+			{"nome": "Amora", "texto": "Siga ao norte até a fonte e depois procure por cestas de pequenique ao oeste.", "retrato": preload("res://assets/retratos/amora/normal.png")},
 			{"nome": "Cerveja", "texto": "Cachorros... ótimo. Vou mostrar que um gato sabe se virar.", "retrato": preload("res://assets/retratos/cerveja/06_pensativo.png")},
-			{"nome": "Amora", "texto": "Ser esperto também é saber a hora de não correr riscos. Boa sorte, Cerveja.", "retrato": retrato_amora}
+			{"nome": "Amora", "texto": "Ser esperto também é saber a hora de não correr riscos. Boa sorte, Cerveja.", "retrato": preload("res://assets/retratos/amora/normal.png")}
 		]
 	else:
 		conversa = [
-			{"nome": "Amora", "texto": "Vá até a fonte, ao norte. Procure as cestas de piquenique a oeste dela. Fique de olho nos cachorros!", "retrato": retrato_amora}
+			{"nome": "Amora", "texto": "Vá até a fonte, ao norte. Procure as cestas de piquenique a oeste dela. Fique de olho nos cachorros!", "retrato": preload("res://assets/retratos/amora/normal.png")}
 		]
 	iniciar_conversa(conversa)
 

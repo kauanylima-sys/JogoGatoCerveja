@@ -7,11 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://g5s4ap6h44ab" path="res://amora.tscn" id="5_4qlj5"]
 [ext_resource type="PackedScene" uid="uid://cvfyopjw5ika1" path="res://cerveja.tscn" id="5_vad0t"]
 [ext_resource type="PackedScene" uid="uid://cqwft1lagr8sn" path="res://dialogo.tscn" id="6_dialogo"]
-[ext_resource type="PackedScene" uid="uid://h3mkkluu04a" path="res://peixe.tscn" id="7_peixe"]
-[ext_resource type="PackedScene" uid="uid://bu2ldyi8ldvs1" path="res://cachorro.tscn" id="8_cachorro"]
-[ext_resource type="Script" uid="uid://dtjlnwnpe7wwg" path="res://navegacao_cachorros.gd" id="9_navegacao"]
 [ext_resource type="PackedScene" uid="uid://h3mkkluu04a" path="res://peixe.tscn" id="7_vad0t"]
+[ext_resource type="PackedScene" uid="uid://bu2ldyi8ldvs1" path="res://cachorro.tscn" id="8_cachorro"]
 [ext_resource type="Script" uid="uid://cr8txq8vbfu4f" path="res://rosa_dos_ventos.gd" id="8_klpmd"]
+[ext_resource type="Script" uid="uid://dtjlnwnpe7wwg" path="res://navegacao_cachorros.gd" id="9_navegacao"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4qlj5"]
 texture = ExtResource("1_lruuj")
@@ -522,7 +521,7 @@ shape = SubResource("SegmentShape2D_dxhdy")
 
 [node name="dialogo" parent="." unique_id=260886216 instance=ExtResource("6_dialogo")]
 
-[node name="Peixe" parent="." unique_id=1348300753 instance=ExtResource("7_peixe")]
+[node name="Peixe" parent="." unique_id=1348300753 instance=ExtResource("7_vad0t")]
 visible = false
 position = Vector2(184, -199.00002)
 scale = Vector2(0.8076923, 0.78571427)

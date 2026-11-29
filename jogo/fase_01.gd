@@ -98,7 +98,7 @@ func _on_tico_interacao_solicitada() -> void:
 			conversa = [
 				{"nome": "Cerveja", "texto": "Não tinha nada no estacionamento. Acho que outro gato já procurou lá...", "retrato": preload("res://assets/retratos/cerveja/03_triste.png")},
 				{"nome": "Tico", "texto": "hmm, não é fácil conseguir comida por aqui...", "retrato": preload("res://assets/retratos/tico/normal.png")},
-				{"nome": "Tico", "texto": "Tenta procurar nas caixas perto do beco ao oeste. Às vezes os humanos deixam restos de comida por ali.", "retrato": null},
+				{"nome": "Tico", "texto": "Tenta procurar nas caixas perto do beco ao oeste. Às vezes os humanos deixam restos de comida por ali.", "retrato": preload("res://assets/retratos/tico/normal.png")},
 				{"nome": "Cerveja", "texto": "Obrigado, vou tentar de novo!", "retrato": preload("res://assets/retratos/cerveja/06_pensativo.png")}
 			]
 			iniciar_conversa(conversa, 3)
