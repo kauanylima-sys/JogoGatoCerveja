@@ -63,6 +63,17 @@ func iniciar_conversa(conversa: Array[Dictionary], proxima_etapa: int = -1) -> v
 	dialogo.iniciar_dialogo(conversa)
 
 
+func _atualizar_objetivo():
+	match etapa_missao:
+		0:
+			cerveja._mostrar_objetivo("Encontre o Tico e converse com ele.")
+		1:
+			cerveja._mostrar_objetivo("Procure comida no estacionamento, a leste.")
+		2:
+			cerveja._mostrar_objetivo("Volte e converse com o Tico novamente.")
+		3:
+			cerveja._mostrar_objetivo("Procure nas caixas perto do beco, a oeste.")
+
 func _on_tico_interacao_solicitada() -> void:
 	if dialogo.dialogo_ativo or cerveja.buscando or cerveja.comendo or cerveja.morto or cerveja.venceu:
 		return
@@ -104,6 +115,7 @@ func _on_busca_sem_resultado() -> void:
 	elif etapa_missao == 1 and area_estacionamento.overlaps_body(cerveja):
 		etapa_missao = 2
 		cerveja._mostrar_mensagem("Nada no estacionamento. Melhor voltar e falar com o Tico.", 4.0)
+		_atualizar_objetivo()
 	elif etapa_missao == 1:
 		cerveja._mostrar_mensagem("Preciso procurar no estacionamento, ao leste")
 	elif etapa_missao == 2:
@@ -124,3 +136,4 @@ func _on_dialogo_finalizado() -> void:
 	cerveja.velocity = Vector2.ZERO
 	cerveja.set_meta("em_dialogo", false)
 	cerveja.set_physics_process(true)
+	_atualizar_objetivo()
