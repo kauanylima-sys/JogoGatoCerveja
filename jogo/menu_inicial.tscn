@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dcuyu2fbbl4jg" path="res://menu_inicial.gd" id="1_eap13"]
 [ext_resource type="Texture2D" uid="uid://dvq7pkupfvfeb" path="res://assets/telas/buttons/botao_hover.png" id="2_3exob"]
 [ext_resource type="Texture2D" uid="uid://dcg31schkr87k" path="res://assets/telas/fundo/fundo_inicio.png" id="2_eap13"]
+[ext_resource type="FontFile" uid="uid://pwk17roerq2x" path="res://assets/telas/fonte/Pixelify_Sans/static/PixelifySans-Bold.ttf" id="4_0tvy4"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ljvw2"]
 
@@ -29,12 +30,13 @@ texture = ExtResource("2_3exob")
 [node name="Jogar" type="Button" parent="." unique_id=1032188061]
 layout_mode = 1
 anchors_preset = -1
-offset_left = 694.0
-offset_top = 411.00003
-offset_right = 1203.4375
-offset_bottom = 576.6937
+offset_left = 711.0
+offset_top = 419.00003
+offset_right = 1159.4792
+offset_bottom = 580.00006
 scale = Vector2(0.45933014, 0.45867768)
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_0tvy4")
 theme_override_font_sizes/font_size = 117
 theme_override_styles/normal = SubResource("StyleBoxEmpty_ljvw2")
 text = "Jogar"
